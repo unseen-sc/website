@@ -285,8 +285,8 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
             >
-              A powerful browser extension that modifies Snapchat and enables
-              advanced features
+              A powerful browser extension that enhances your Snapchat
+              experience with advanced features
             </motion.p>
 
             {/* Contact Info - Subtle */}
@@ -492,7 +492,7 @@ export default function Home() {
               Interested in Source Code or Features?
             </h2>
             <p className="text-white/60 text-base mb-8 max-w-xl mx-auto">
-              Unseen is currently in beta/development. Reach out if you're
+              Unseen is currently in beta/development. Reach out if you&apos;re
               interested in the source code, peeking notifications, or other
               features.
             </p>
@@ -527,63 +527,109 @@ export default function Home() {
       <footer className="relative border-t border-white/10 py-12">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
-            className="flex flex-col md:flex-row justify-between items-center gap-6"
+            className="flex flex-col gap-8"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="flex items-center gap-3">
-              <motion.span
-                className="text-3xl"
-                animate={{ rotate: [0, 5, -5, 0] }}
-                transition={{ duration: 3, repeat: Infinity, repeatDelay: 3 }}
-              >
-                👻
-              </motion.span>
-              <div>
-                <h3 className="text-white font-semibold text-lg">Unseen</h3>
-                <p className="text-white/60 text-sm">
-                  Version 1.2.0{" "}
-                  <span className="text-yellow-400/70">• Beta</span>
-                </p>
-              </div>
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-white/60">
-              <div className="text-center">
-                <p className="text-white/40 mb-1">Developed by</p>
-                <a
-                  href="https://lix.qa/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#0eadff] hover:text-[#39ca8e] transition-colors hover:underline"
+            <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+              <div className="flex items-center gap-3">
+                <motion.span
+                  className="text-3xl"
+                  animate={{ rotate: [0, 5, -5, 0] }}
+                  transition={{ duration: 3, repeat: Infinity, repeatDelay: 3 }}
                 >
-                  Lixqa Development
-                </a>
+                  👻
+                </motion.span>
+                <div>
+                  <h3 className="text-white font-semibold text-lg">Unseen</h3>
+                  <p className="text-white/60 text-sm">
+                    Version 1.2.0{" "}
+                    <span className="text-yellow-400/70">• Beta</span>
+                  </p>
+                </div>
               </div>
-              <div className="text-center">
-                <p className="text-white/40 mb-1">Contact</p>
-                <div className="flex items-center justify-center gap-3">
+              <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-white/60">
+                <div className="text-center">
+                  <p className="text-white/40 mb-1">Developed by</p>
                   <a
-                    href="https://lix.qa/dc"
+                    href="https://lix.qa/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-[#0eadff] hover:text-[#39ca8e] transition-colors hover:underline"
                   >
-                    Discord
-                  </a>
-                  <span className="text-white/20">•</span>
-                  <a
-                    href="mailto:dev@lixqa.cc"
-                    className="text-[#0eadff] hover:text-[#39ca8e] transition-colors hover:underline"
-                  >
-                    Email
+                    Lixqa Development
                   </a>
                 </div>
+                <div className="text-center">
+                  <p className="text-white/40 mb-1">Contact</p>
+                  <div className="flex items-center justify-center gap-3">
+                    <a
+                      href="https://lix.qa/dc"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#0eadff] hover:text-[#39ca8e] transition-colors hover:underline"
+                    >
+                      Discord
+                    </a>
+                    <span className="text-white/20">•</span>
+                    <a
+                      href="mailto:dev@lixqa.cc"
+                      className="text-[#0eadff] hover:text-[#39ca8e] transition-colors hover:underline"
+                    >
+                      Email
+                    </a>
+                  </div>
+                </div>
               </div>
-              <div className="text-center">
-                <p className="text-white/40 mb-1">License</p>
-                <p>ISC</p>
+            </div>
+
+            {/* Disclaimer */}
+            <div className="pt-8 border-t border-white/10">
+              <div className="max-w-6xl mx-auto">
+                <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 md:p-8">
+                  <h4 className="text-white/70 text-sm font-semibold mb-6 text-center">
+                    Disclaimers
+                  </h4>
+                  <div className="space-y-4">
+                    <div className="pb-4 border-b border-white/5 last:border-0 last:pb-0">
+                      <h5 className="text-white/90 text-xs font-semibold mb-2 uppercase tracking-wide">
+                        Affiliation
+                      </h5>
+                      <p className="text-white/50 text-xs leading-relaxed">
+                        Unseen is not affiliated with, endorsed by, or connected
+                        to Snap Inc. or Snapchat. Snapchat is a trademark of
+                        Snap Inc. This extension is an independent third-party
+                        tool.
+                      </p>
+                    </div>
+                    <div className="pb-4 border-b border-white/5 last:border-0 last:pb-0">
+                      <h5 className="text-white/90 text-xs font-semibold mb-2 uppercase tracking-wide">
+                        Use at Your Own Risk
+                      </h5>
+                      <p className="text-white/50 text-xs leading-relaxed">
+                        This software is provided &quot;as is&quot; without
+                        warranty of any kind. Use of this extension may violate
+                        Snapchat&apos;s Terms of Service and could result in
+                        account suspension or termination. You are solely
+                        responsible for any consequences arising from your use
+                        of this extension.
+                      </p>
+                    </div>
+                    <div>
+                      <h5 className="text-white/90 text-xs font-semibold mb-2 uppercase tracking-wide">
+                        Beta Software
+                      </h5>
+                      <p className="text-white/50 text-xs leading-relaxed">
+                        Unseen is currently in beta/development. The software
+                        may contain bugs, errors, or unexpected behavior. We are
+                        not liable for any data loss, account issues, or damages
+                        resulting from the use of this extension.
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </motion.div>

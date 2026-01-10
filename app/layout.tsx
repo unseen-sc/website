@@ -14,7 +14,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Unseen - Enhanced Snapchat Experience",
-  description: "A powerful browser extension that modifies Snapchat and enables advanced features like presence detection, message management, and privacy controls.",
+  description:
+    "A powerful browser extension that enhances your Snapchat experience with advanced features like presence detection, message management, and privacy controls.",
 };
 
 export default function RootLayout({
