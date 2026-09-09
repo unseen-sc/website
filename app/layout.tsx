@@ -1,21 +1,32 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
+import { MotionProvider } from "./components/MotionProvider";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const display = Space_Grotesk({
+  variable: "--font-display",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const dataMono = IBM_Plex_Mono({
+  variable: "--font-data",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "Unseen - Enhanced Snapchat Experience",
+  metadataBase: new URL("https://unseen.cv"),
+  title: "Unseen — a live instrument for Snapchat's hidden signals",
   description:
-    "A powerful browser extension that enhances your Snapchat experience with advanced features like presence detection, message management, and privacy controls.",
+    "A browser extension that exposes the presence and read-receipt signals Snapchat doesn't show you, and lets you silence the ones it doesn't need to see.",
+  openGraph: {
+    title: "Unseen — a live instrument for Snapchat's hidden signals",
+    description:
+      "A browser extension that exposes the presence and read-receipt signals Snapchat doesn't show you, and lets you silence the ones it doesn't need to see.",
+    url: "https://unseen.cv",
+    siteName: "Unseen",
+  },
 };
 
 export default function RootLayout({
@@ -25,10 +36,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      <body className={`${display.variable} ${dataMono.variable} antialiased`}>
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

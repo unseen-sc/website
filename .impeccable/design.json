@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-09T00:00:00.000Z",
+  "title": "Design System: Unseen",
+  "extensions": {
+    "colorMeta": {
+      "reveal-signal-blue": {
+        "role": "primary",
+        "displayName": "Reveal Signal Blue",
+        "canonical": "#0eadff",
+        "tonalRamp": ["#03111a", "#062338", "#0a3657", "#0d4d79", "#0e6ea3", "#0e93c8", "#4fc0ea", "#b9e7fa"]
+      },
+      "conceal-signal-green": {
+        "role": "secondary",
+        "displayName": "Conceal Signal Green",
+        "canonical": "#39ca8e",
+        "tonalRamp": ["#08160f", "#0f2a1d", "#153f2b", "#1d5c3d", "#248055", "#2ba86e", "#63d6a4", "#bdf0d6"]
+      },
+      "alert-signal-red": {
+        "role": "tertiary",
+        "displayName": "Alert Signal Red",
+        "canonical": "#f23c57",
+        "tonalRamp": ["#1a0508", "#330a0f", "#4f0f18", "#7a1524", "#a91d32", "#d92846", "#f56c81", "#fbc0cb"]
+      },
+      "void-ground": {
+        "role": "neutral",
+        "displayName": "Void Ground",
+        "canonical": "#0e0e0e",
+        "tonalRamp": ["#000000", "#0e0e0e", "#17171a", "#232326", "#333336", "#4a4a4d", "#6b6b6e", "#9a9a9d"]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Foreground",
+        "canonical": "#f4f4f2",
+        "tonalRamp": ["#1c1c1b", "#333332", "#4d4d4b", "#6e6e6c", "#95958f", "#bcbcb8", "#dedeD9", "#f4f4f2"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The Unseen wordmark and every section h2." },
+      "body": { "displayName": "Body", "purpose": "Paragraph copy, tags, labels, footer nav — everything except literal version digits." },
+      "data": { "displayName": "Data / Mono", "purpose": "Literal version-number digits only. Nothing else on the page uses this face." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "entrance-ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "circOut-style settle for the hero's radiating detection tracks." },
+      { "name": "section-reveal", "value": "ease-out 0.45s-0.6s, staggered ~0.06-0.1s per item", "purpose": "whileInView fade+rise for section headings, log rows, and control tiles; runs once per element." },
+      { "name": "core-pulse", "value": "3.2s ease-in-out infinite, opacity 0.25-0.6 / scale 0.95-1.08", "purpose": "The hero's center ring 'live' breathing pulse." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Download / primary CTA. Blue fill, near-black navy text, lifts on hover.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Download extension</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #0eadff; color: #04141c; font-weight: 600; font-size: 14px; padding: 12px 24px; border-radius: 6px; text-decoration: none; transition: transform 0.2s ease; } .ds-btn-primary:hover { transform: translateY(-2px); } .ds-btn-primary:focus-visible { outline: 2px solid #0eadff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Soft Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Plain tinted panel used for message-tools tiles and (bordered, in red) the risk-notice panel. Matches the extension's own Section component fill exactly — no border, no bracket chrome by default.",
+      "html": "<div class=\"ds-panel\"><h3 class=\"ds-panel__title\">Auto-save</h3><p class=\"ds-panel__body\">Every message in an active conversation is saved as it arrives.</p></div>",
+      "css": ".ds-panel { background: rgba(255,255,255,0.05); border-radius: 8px; padding: 24px; color: #f4f4f2; transition: background 0.2s ease; } .ds-panel:hover { background: rgba(255,255,255,0.07); } .ds-panel__title { font-size: 18px; font-weight: 500; margin: 16px 0 6px; } .ds-panel__body { font-size: 14px; line-height: 1.6; color: rgba(244,244,242,0.66); }"
+    },
+    {
+      "name": "Signal Row",
+      "kind": "custom",
+      "refersTo": "signal-row",
+      "description": "The recurring 'what it reveals / what it silences' row: a small icon in a tinted legend-colored circle, then title + description. Height follows content; rows are divided by a hairline, never boxed into cards.",
+      "html": "<li class=\"ds-signal-row\"><span class=\"ds-signal-row__icon\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z\"/></svg></span><div><h4 class=\"ds-signal-row__title\">Peeking</h4><p class=\"ds-signal-row__desc\">Half-swipe a conversation to preview it without marking it read.</p></div></li>",
+      "css": ".ds-signal-row { display: flex; align-items: flex-start; gap: 16px; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.06); } .ds-signal-row__icon { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 9999px; background: color-mix(in srgb, #0eadff 15%, transparent); color: #0eadff; } .ds-signal-row__title { font-size: 16px; font-weight: 500; color: #f4f4f2; margin: 0; } .ds-signal-row__desc { font-size: 14px; line-height: 1.6; color: rgba(244,244,242,0.66); margin-top: 4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Signal",
+    "overview": "Unseen's whole pitch is that it reads signals Snapchat's own client already has but doesn't show you. The site stages that as a soft, live readout rather than a feature list: a few faint concentric rings behind the hero, with a couple of signals drawn as thin colored lines finding their way to a quiet label. The three brand colors carry real meaning — blue for active, green for silenced, red for alert — but the execution stays close to the extension's own plain, friendly UI: soft bg-white/5 panels, one sans typeface, sentence-case copy, no dial chrome. This is a second pass that walked back an earlier version's instrument-console execution (heavy monospace, all-caps HUD labels, a ticked dial, drawn corner brackets on every panel) after user feedback that it read as far more technical than the product actually is. Both that pass and the original generic dark-SaaS incumbent before it (gradient hero, floating blurred orbs, uniform icon-cards) are the system's anti-references.",
+    "keyCharacteristics": [
+      "Near-black ground with three signal colors doing double duty as brand and data legend",
+      "A soft concentric-ring / thin-signal-line hero, understated rather than instrument-panel literal",
+      "Content reads as simple icon + title + description rows and plain soft panels — never brackets, never a uniform icon-card grid",
+      "One typeface for everything readable; monospace is reserved for the one or two real version numbers on the page",
+      "No kickers, no gradient text, no blurred glow orbs, no colored left-borders, no drawn HUD chrome"
+    ],
+    "rules": [
+      { "name": "The Legend Rule", "body": "The three signal colors are never chosen for decoration. Blue always means active/reveal, green always means concealed/idle, red always means alert.", "section": "colors" },
+      { "name": "The One Mono Exception Rule", "body": "IBM Plex Mono appears in exactly one place: literal version-number digits. Every tag, label, badge, and nav item is regular-weight Space Grotesk in sentence case.", "section": "typography" },
+      { "name": "The No-Orb Rule", "body": "Ambient texture comes only from the fixed dither dot-field or a functional legibility scrim. Blurred colored glow as background decoration is a regression to the rejected incumbent design.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do assign every new saturated color use to one of the three legend roles or keep it neutral.",
+      "Do use a plain bg-white/5 panel when something needs a visual container — match the extension.",
+      "Do keep IBM Plex Mono to literal version-number digits and nothing else.",
+      "Do vary row/tile height by content in list-like sections."
+    ],
+    "donts": [
+      "Don't add a kicker/eyebrow label above any heading.",
+      "Don't reintroduce blurred gradient orbs or glass-as-decoration.",
+      "Don't reintroduce drawn corner brackets, ticked dials, or all-caps mono labels.",
+      "Don't invent install counts, ratings, or testimonials.",
+      "Don't surface pricing or the Pro/license tier on this surface."
+    ]
+  }
+}

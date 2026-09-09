@@ -5,35 +5,59 @@
   --color-unseen-se: #0eadff;
   --color-unseen-en: #39ca8e;
   --color-unseen-bg: #131313;
+
+  /* Detection legend: the brand trio doubles as signal-state color. */
+  --color-signal-reveal: var(--color-unseen-se);
+  --color-signal-conceal: var(--color-unseen-en);
+  --color-signal-alert: var(--color-unseen-un);
 }
 
 :root {
-  --background: #131313;
-  --foreground: #ffffff;
+  --background: #0e0e0e;
+  --panel: #17171a;
+  --panel-line: rgba(255, 255, 255, 0.09);
+  --foreground: #f4f4f2;
+  --foreground-dim: rgba(244, 244, 242, 0.66);
+  --foreground-faint: rgba(244, 244, 242, 0.56);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground-dim: var(--foreground-dim);
+  --color-foreground-faint: var(--foreground-faint);
+  --color-panel: var(--panel);
+  --color-panel-line: var(--panel-line);
+  --font-display: var(--font-display);
+  --font-data: var(--font-data);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Custom Scrollbar Styles */
+.font-data {
+  font-family: var(--font-data), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Browser-native surfaces themed to the signal palette instead of left at browser defaults. */
+::selection {
+  background: var(--color-unseen-se);
+  color: #04141c;
+}
+
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  scrollbar-color: rgba(14, 173, 255, 0.35) transparent;
+  caret-color: var(--color-unseen-se);
 }
 
 *::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
 }
 
 *::-webkit-scrollbar-track {
@@ -41,21 +65,54 @@ body {
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: rgba(14, 173, 255, 0.3);
   border-radius: 4px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.3);
+  background-color: rgba(14, 173, 255, 0.5);
 }
 
-@keyframes gradient {
-  0%, 100% {
-    background-position: 0% 50%;
+a,
+button {
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-unseen-se);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Locked-palette dither field — replaces blurred gradient orbs as ambient texture. */
+.dither-field {
+  background-image: radial-gradient(
+      rgba(255, 255, 255, 0.05) 0.6px,
+      transparent 0.6px
+    ),
+    radial-gradient(rgba(255, 255, 255, 0.035) 0.6px, transparent 0.6px);
+  background-size:
+    5px 5px,
+    5px 5px;
+  background-position:
+    0 0,
+    2.5px 2.5px;
+}
+
+@keyframes dial-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes signal-blink {
+  0%,
+  100% {
+    opacity: 1;
   }
   50% {
-    background-position: 100% 50%;
+    opacity: 0.35;
   }
 }
