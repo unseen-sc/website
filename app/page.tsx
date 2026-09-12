@@ -10,6 +10,7 @@ import {
   CheckCheck,
   Camera,
   Zap,
+  MonitorSmartphone,
   ShieldOff,
   Layers,
 } from "lucide-react";
@@ -25,7 +26,7 @@ const revealed: SignalEntry[] = [
     icon: Eye,
     title: "Peeking",
     description:
-      "Half-swipe a conversation in your chat list to preview it — its view and typing signals held off for that one visit. A normal tap still opens it as usual.",
+      "Half-swipe a conversation in your chat list to preview it — its view, typing, and presence signals held off for that one visit. A normal tap still opens it as usual.",
   },
   {
     icon: MessageCircle,
@@ -76,10 +77,16 @@ const concealed: SignalEntry[] = [
     description: "Stay marked online and active, even when you're not.",
   },
   {
+    icon: MonitorSmartphone,
+    title: "Bitmoji presence",
+    description:
+      "Show your Bitmoji as active on a different platform than you're really on — or hide it from the chat list entirely.",
+  },
+  {
     icon: ShieldOff,
     title: "Blocked telemetry",
     description:
-      "Block Snapchat's own analytics and story-view-tracking calls before they leave your browser.",
+      "Block Snapchat's own analytics, error-tracking, and story-view-tracking calls before they leave your browser.",
   },
   {
     icon: Layers,

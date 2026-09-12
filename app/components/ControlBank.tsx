@@ -110,8 +110,9 @@ export function ControlBank({ id }: { id: string }) {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="mt-6 text-sm text-foreground-faint"
         >
-          Also on board for developers: exposed internal state, debug
-          logging, and Escape to close the active chat.
+          Also on board for developers: exposed internal state you can log,
+          trigger by hand, and inspect through a full execution history, plus
+          Escape to close the active chat.
         </motion.p>
       </div>
     </section>
