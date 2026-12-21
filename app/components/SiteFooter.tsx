@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { Mail, MessageCircle } from "lucide-react";
-import { GhostMark } from "./GhostMark";
+import { LogoMark } from "./LogoMark";
 
 export function SiteFooter() {
   return (
     <footer className="relative border-t border-panel-line py-12">
       <div className="mx-auto flex max-w-4xl flex-col gap-6 px-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <GhostMark className="h-6 w-6 text-foreground-faint" />
+          <LogoMark small className="h-6 w-auto" />
           <div>
             <p className="text-sm font-medium">Unseen</p>
             <p className="text-xs text-foreground-faint">Lixqa Development</p>

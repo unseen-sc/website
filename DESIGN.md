@@ -148,7 +148,7 @@ The recurring device for "what it reveals" / "what it silences": a small icon in
 The hero's backdrop: an SVG with 3 concentric circles (`panel-line`-colored, no ticks, no degree labels) and 2 short animated tracks (quadratic-bezier paths in legend colors) drawing outward from center on load, each ending in a small dot and a plain sentence-case label in Space Grotesk. A radial `void-ground` gradient scrim sits between the rings and the text column purely for legibility — functional occlusion, not decoration. Kept deliberately restrained (fewer rings, no ticks) compared to an earlier pass that read as a literal instrument dial.
 
 ### Navigation / Footer
-No persistent nav bar — the site is a single scroll with in-page anchors (`#reveals`, `#conceals`, `#messages`, `#install`, `#risk`). Footer repeats the ghost mark + wordmark, contact links (Discord, email), and a link to `/privacy`, all in plain sentence-case text.
+No persistent nav bar — the site is a single scroll with in-page anchors (`#reveals`, `#conceals`, `#messages`, `#install`, `#risk`). Footer repeats the logo mark + wordmark, contact links (Discord, email), and a link to `/privacy`, all in plain sentence-case text.
 
 ## Do's and Don'ts
 

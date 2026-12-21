@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowDown, Mail, MessageCircle } from "lucide-react";
-import { GhostMark } from "./GhostMark";
+import { LogoMark } from "./LogoMark";
 import { DOWNLOAD_URL, useLatestVersion } from "../lib/useLatestVersion";
 
 const CENTER = 400;
@@ -143,7 +143,7 @@ export function EventDisplayHero() {
           transition={{ duration: 0.6 }}
           className="flex items-center gap-3 bg-background px-4 text-6xl font-semibold leading-[0.95] tracking-tight sm:text-7xl md:text-8xl"
         >
-          <GhostMark className="h-11 w-11 shrink-0 sm:h-14 sm:w-14 md:h-16 md:w-16" />
+          <LogoMark className="h-11 w-auto shrink-0 sm:h-14 md:h-16" />
           Unseen
         </motion.h1>
 

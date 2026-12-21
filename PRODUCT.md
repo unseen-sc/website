@@ -40,7 +40,7 @@ Deep, real-time interception of Snapchat web's own client state (its store, its 
 
 ## Brand Commitments
 
-- Name "Unseen," ghost emoji 👻 motif.
+- Name "Unseen," with the three-bar ghost as its mark. Logo files and usage rules are in the `unseen-sc/brand` repository.
 - Tri-color brand palette spelling the name: **UN** = `#f23c57` (red), **SE** = `#0eadff` (blue), **EN** = `#39ca8e` (green), on a near-black background `#131313`.
 - Contact channels: Discord (`https://lix.qa/dc`), email (`dev@lixqa.cc`).
 - Developer credit: "Lixqa Development" (`https://lix.qa/`).
